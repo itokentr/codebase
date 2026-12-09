@@ -360,10 +360,7 @@
     },
     "packages/svelte": {
       "name": "@lib/svelte",
-      "version": "0.1.0",
-      "dependencies": {
-        "browserslist-to-esbuild": "^2.1.1",
-      },
+      "version": "0.2.0",
       "devDependencies": {
         "@lib/types": "workspace:^",
         "@playwright/test": "catalog:",
@@ -374,6 +371,7 @@
         "@types/libnpmexec": "^2.0.4",
         "@types/node": "catalog:",
         "bits-ui": "catalog:",
+        "browserslist-to-esbuild": "^2.1.1",
         "libnpmexec": "^11.0.6",
         "prettier": "^3.10.1",
         "svelte": "catalog:",
@@ -387,6 +385,7 @@
         "@sveltejs/vite-plugin-svelte": "catalog:",
         "@types/node": "catalog:",
         "bits-ui": "catalog:",
+        "browserslist-to-esbuild": "*",
         "prettier": ">=3.0.0",
         "svelte": "catalog:",
         "typescript": "catalog:",
@@ -398,6 +397,7 @@
         "@sveltejs/vite-plugin-svelte",
         "@types/node",
         "bits-ui",
+        "browserslist-to-esbuild",
         "prettier",
         "typescript",
         "vite",

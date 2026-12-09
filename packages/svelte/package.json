@@ -1,6 +1,6 @@
 {
   "name": "@lib/svelte",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "license": "MIT",
   "files": [
@@ -17,9 +17,6 @@
     "check-types": "tsc --noEmit",
     "lint": "oxlint --type-aware -f unix"
   },
-  "dependencies": {
-    "browserslist-to-esbuild": "^2.1.1"
-  },
   "devDependencies": {
     "@lib/types": "workspace:^",
     "@playwright/test": "catalog:",
@@ -30,6 +27,7 @@
     "@types/libnpmexec": "^2.0.4",
     "@types/node": "catalog:",
     "bits-ui": "catalog:",
+    "browserslist-to-esbuild": "^2.1.1",
     "libnpmexec": "^11.0.6",
     "prettier": "^3.10.1",
     "svelte": "catalog:",
@@ -62,6 +60,9 @@
       "optional": true
     },
     "bits-ui": {
+      "optional": true
+    },
+    "browserslist-to-esbuild": {
       "optional": true
     },
     "prettier": {

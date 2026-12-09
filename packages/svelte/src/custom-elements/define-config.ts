@@ -1,7 +1,6 @@
 import type { Config } from '@sveltejs/kit/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
-import browserslist from 'browserslist-to-esbuild';
 import path from 'node:path';
 import type {
   BuildEnvironmentOptions,
@@ -67,12 +66,17 @@ async function defineCustomElementsConfig(
     ?? {};
   const { lib, outDir = 'dist' } = build ?? {};
   let srcDir: string | undefined;
+  let browserslist: typeof import('browserslist-to-esbuild') | undefined;
+  try {
+    browserslist = await import('browserslist-to-esbuild');
+  } catch {
+    //
+  }
   await runSvelteKitSync(root);
-
   return vite.defineConfig({
     build: {
       emptyOutDir: false,
-      target: browserslist(
+      target: browserslist?.default(
         ['chrome', 'firefox', 'ios', 'safari']
           .map((name) => `last 2 ${name} major versions`)
           .join(','),

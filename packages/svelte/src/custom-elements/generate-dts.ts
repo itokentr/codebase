@@ -3,7 +3,6 @@ import { createHash } from 'node:crypto';
 import { glob, mkdtempDisposable, readFile, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { format as formatSourceText } from 'prettier';
 import { parse as parseSvelteComponent } from 'svelte/compiler';
 import ts from 'typescript';
 import { runSveltePackage } from './util/run-svelte-package.ts';
@@ -46,9 +45,8 @@ export async function generateCustomElementsDts({
     if (!customElementDecls) {
       throw Error('found no type declarations for the svelte components');
     }
-    const customElementsDts = await formatSourceText(
-      // https://svelte.dev/docs/svelte/typescript#Enhancing-built-in-DOM-types
-      `${importDecls}
+    // https://svelte.dev/docs/svelte/typescript#Enhancing-built-in-DOM-types
+    let customElementsDts = `${importDecls}
 ${propsDecls}
 declare module 'svelte/elements' {
   export interface SvelteHTMLElements {
@@ -56,9 +54,15 @@ declare module 'svelte/elements' {
   }
 }
 export {};
-`,
-      { parser: 'typescript' },
-    );
+`;
+    try {
+      const { format } = await import('prettier');
+      customElementsDts = await format(customElementsDts, {
+        parser: 'typescript',
+      });
+    } catch {
+      //
+    }
     return customElementsDts;
   } finally {
     await rm(path.resolve(root, './tsconfig.tsbuildinfo'), { force: true });
@@ -68,7 +72,7 @@ export {};
 function generateUniqueIdentifier(text: string): string {
   const hash = createHash('sha256');
   hash.update(text, 'utf8');
-  const ident = `CustomElement${hash.digest('hex').substring(0, 8)}`;
+  const ident = `CustomElement_${hash.digest('hex').substring(0, 8)}`;
   hash.destroy();
   return ident;
 }
@@ -93,20 +97,26 @@ function getComponentPropsTypeName(
   const declaredVars = new Map<string, ts.VariableDeclaration>();
   let propsTypeName: string | undefined;
 
+  // to get property type name we find variable declarations with an `import()` like below:
+  // `declare const ComponentName: import("svelte").Component<PropTypeName, {}, "">`
   function visit(node: ts.Node): void {
     if (ts.isVariableDeclaration(node)) {
-      // visited: declare const ComponentName: import("svelte").Component<...>;
       declaredVars.set(node.name.getText(dtsSourceFile), node);
     } else if (ts.isExportAssignment(node)) {
-      // visited: export default ComponentName;
       const name = node.expression.getText(dtsSourceFile);
       const decl = declaredVars.get(name);
       assert.ok(decl?.type, 'unable to get default export');
-      assert.ok(ts.isImportTypeNode(decl.type), 'no import node');
-      const propsType = decl.type.typeArguments?.[0];
-      assert.ok(propsType, 'no props type');
-      assert.ok(ts.isTypeReferenceNode(propsType), 'not type ref node');
-      propsTypeName = propsType.typeName.getText(dtsSourceFile);
+
+      // declaration without `import()` like below may not have properties.
+      // `declare const ComponentName: $$__sveltets_2_IsomorphicComponent<...>`
+      // so skip them.
+      if (ts.isImportTypeNode(decl.type)) {
+        const propsType = decl.type.typeArguments?.[0];
+
+        if (propsType && ts.isTypeReferenceNode(propsType)) {
+          propsTypeName = propsType.typeName.getText(dtsSourceFile);
+        }
+      }
     }
     ts.forEachChild(node, visit);
   }
