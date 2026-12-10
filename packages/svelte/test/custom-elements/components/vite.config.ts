@@ -1,4 +1,4 @@
-import { defineConfig } from '@lib/svelte/custom-elements';
+import { defineConfig } from '@lib/svelte/custom-elements/config';
 
 export default defineConfig({
   build: {
