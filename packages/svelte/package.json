@@ -1,6 +1,6 @@
 {
   "name": "@lib/svelte",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "license": "MIT",
   "files": [
@@ -19,7 +19,8 @@
   },
   "scripts": {
     "check-types": "tsc --noEmit",
-    "lint": "oxlint --type-aware -f unix"
+    "lint": "oxlint --type-aware -f unix",
+    "test": "bun test ./test"
   },
   "devDependencies": {
     "@lib/types": "workspace:^",

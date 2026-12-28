@@ -1,5 +1,11 @@
 # @lib/svelte
 
+## 0.4.0
+
+### Minor Changes
+
+- add createChildrenSnippet to render children of custom elements without shadow DOM anywhere in the component
+
 ## 0.3.0
 
 ### Minor Changes

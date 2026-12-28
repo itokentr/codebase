@@ -1,10 +1,10 @@
 <svelte:options customElement="counter-button" />
 
 <script lang="ts">
-  export interface Props {
+  export interface CounterButtonProps {
     readonly name: string;
   }
-  let { name }: Props = $props();
+  let { name }: CounterButtonProps = $props();
   let ordinal = $state(1);
   let suffix = $derived.by(() => {
     switch (ordinal) {
