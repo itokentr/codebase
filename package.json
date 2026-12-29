@@ -79,13 +79,16 @@
   "type": "module",
   "exports": null,
   "scripts": {
-    "changeset": "changeset",
+    "bump-version": "changeset version",
+    "changeset": "changeset add",
     "check-types": "turbo run check-types",
     "check": "turbo run check",
     "clean-install": "rm -rf bun.lock **/node_modules && bun install",
     "lint": "turbo run lint",
     "package-graph": "turbo devtools",
     "playwright:install": "playwright install",
+    "postbump-version": "bun install --lockfile-only",
+    "prebump-version": "node .changeset/prebump-version.ts",
     "prepare": "husky",
     "test": "turbo run test",
     "skills:update": "skills update -p"
