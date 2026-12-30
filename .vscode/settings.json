@@ -1,44 +1,14 @@
 {
-  "[css]": {
-    "editor.defaultFormatter": "dprint.dprint"
-  },
-  "[html]": {
-    "editor.defaultFormatter": "dprint.dprint"
-  },
-  "[javascript]": {
-    "editor.defaultFormatter": "dprint.dprint"
-  },
-  "[json]": {
-    "editor.defaultFormatter": "dprint.dprint"
-  },
-  "[jsonc]": {
-    "editor.defaultFormatter": "dprint.dprint"
-  },
-  "[markdown]": {
-    "editor.defaultFormatter": "dprint.dprint"
-  },
   "[svelte]": {
-    "editor.defaultFormatter": "dprint.dprint",
     "editor.foldingStrategy": "indentation"
   },
-  "[tailwindcss]": {
-    "editor.defaultFormatter": "dprint.dprint"
-  },
-  "[typescript]": {
-    "editor.defaultFormatter": "dprint.dprint"
-  },
-  "[typescriptreact]": {
-    "editor.defaultFormatter": "dprint.dprint"
-  },
-  "[xml]": {
-    "editor.defaultFormatter": "dprint.dprint"
-  },
+  "chat.disableAIFeatures": true,
+  "editor.defaultFormatter": "dprint.dprint",
   "editor.formatOnSave": true,
   "editor.formatOnSaveMode": "file",
   "editor.indentSize": "tabSize",
   "editor.insertSpaces": true,
   "editor.tabSize": 2,
-  "explorer.excludeGitIgnore": true,
   "files.associations": {
     "*.css": "tailwindcss"
   },
@@ -46,12 +16,15 @@
     "**/.git": true,
     "**/.next": true,
     "**/.svelte-kit": true,
-    "**/.turbo": true
+    "**/.turbo": true,
+    "**/node_modules": true
   },
   "files.insertFinalNewline": true,
   "files.trimFinalNewlines": true,
   "files.trimTrailingWhitespace": true,
+  "js/ts.preferences.preferTypeOnlyAutoImports": true,
   "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
   "oxc.disableNestedConfig": false,
   "oxc.enable.oxfmt": false,
   "oxc.enable.oxlint": true,
