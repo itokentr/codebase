@@ -1,5 +1,6 @@
 {
   "recommendations": [
+    "Anthropic.claude-code",
     "clinyong.vscode-css-modules",
     "dprint.dprint",
     "oxc.oxc-vscode",
