@@ -85,6 +85,17 @@
         "@types/node": "catalog:",
       },
     },
+    "internal/workspace-scripts": {
+      "name": "@repo/workspace-scripts",
+      "version": "0.1.0",
+      "bin": {
+        "update-catalog": "./src/update-catalog.ts",
+      },
+      "devDependencies": {
+        "@repo/configs": "workspace:^",
+        "@types/node": "catalog:",
+      },
+    },
     "packages/assert": {
       "name": "@lib/assert",
       "version": "0.1.0",
@@ -1148,6 +1159,8 @@
     "@repo/test": ["@repo/test@workspace:internal/test"],
 
     "@repo/vite": ["@repo/vite@workspace:internal/vite"],
+
+    "@repo/workspace-scripts": ["@repo/workspace-scripts@workspace:internal/workspace-scripts"],
 
     "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.2.5", "", { "os": "android", "cpu": "arm" }, "sha512-DLe/i+l8ynIBY7XEQ191TeZvCoowIGa18R+dIV30GW7DiOtp74i/xX8hs8GUjW5ARV7VZuie3d6AumSmCwbeRA=="],
 

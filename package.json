@@ -91,7 +91,8 @@
     "prebump-version": "node .changeset/prebump-version.ts",
     "prepare": "husky",
     "test": "turbo run test",
-    "skills:update": "skills update -p"
+    "skills:update": "skills update -p",
+    "update-catalog": "update-catalog"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.1",
