@@ -5,6 +5,10 @@
   "license": "MIT",
   "type": "module",
   "exports": {
+    "./eslint/*": {
+      "types": "./src/packages/eslint/*.ts",
+      "default": "./src/packages/eslint/*.ts"
+    },
     "./oxlint/*": {
       "types": "./src/packages/oxlint/*.ts",
       "default": "./src/packages/oxlint/*.ts"
@@ -19,15 +23,20 @@
   "scripts": {
     "build-bin": "bun bin/build.ts",
     "check-types": "tsc --noEmit",
-    "lint": "oxlint --type-aware -f unix"
+    "lint": "oxlint --type-aware -f unix",
+    "oxlint-rules": "oxlint -c src/packages/oxlint/config.ts --rules"
   },
   "devDependencies": {
     "@commander-js/extra-typings": "^15.1.0",
     "@eslint-react/eslint-plugin": "^5.30.10",
+    "@eslint/config-helpers": "^0.7.0",
+    "@eslint/js": "^10.0.1",
+    "@eslint/json": "^2.1.2",
     "@inquirer/prompts": "^8.8.2",
     "@lib/fs": "workspace:^",
     "@lib/path": "workspace:^",
     "@npmcli/package-json": "^8.0.1",
+    "@oxlint/migrate": "^1.100.0",
     "@repo/test": "workspace:^",
     "@tsconfig/node-ts": "^23.6.5",
     "@tsconfig/node24": "^24.0.6",
@@ -40,11 +49,20 @@
     "commander": "^15.1.0",
     "esbuild": "catalog:",
     "eslint": "^10.17.0",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-import-x": "^4.20.5",
+    "eslint-plugin-oxlint": "^1.100.0",
+    "eslint-plugin-package-json": "^1.15.3",
+    "eslint-plugin-perfectionist": "^5.15.0",
+    "eslint-plugin-svelte": "^3.24.1",
+    "eslint-plugin-typescript-sort-keys": "^3.3.0",
     "execa": "^10.2.1",
     "find-up": "^8.0.0",
+    "globals": "^17.15.1",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",
     "typescript": "catalog:",
+    "typescript-eslint": "^8.79.0",
     "vite": "catalog:"
   }
 }

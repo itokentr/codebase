@@ -1,11 +1,11 @@
 import eslintReact from '@eslint-react/eslint-plugin';
 import type { DummyRuleMap, OxlintConfig } from 'oxlint';
-import baseConfig, * as base from './config.ts';
+import { defineConfig } from 'oxlint';
+import { restrictedImports as baseRestrictedImports } from '../eslint/modification-ext.ts';
+import baseConfig from './config.ts';
 
-export { defineConfig } from './config.ts';
-
-export const restrictedImports: typeof base.restrictedImports = [
-  ...base.restrictedImports,
+const restrictedImports: typeof baseRestrictedImports = [
+  ...baseRestrictedImports,
   {
     importNames: ['memo', 'useCallback', 'useMemo'],
     message: 'Instead use React Compiler for memoization',
@@ -14,15 +14,14 @@ export const restrictedImports: typeof base.restrictedImports = [
 ];
 
 /** @see https://eslint-react.xyz/docs/migrating-from-eslint-plugin-react-hooks */
-// oxlint-disable-next-line sort-keys
 const hookRules: DummyRuleMap = {
-  '@eslint-react/exhaustive-deps': 'error',
-  '@eslint-react/rules-of-hooks': 'error',
   '@eslint-react/error-boundaries': 'error',
+  '@eslint-react/exhaustive-deps': 'error',
   '@eslint-react/globals': 'error',
   '@eslint-react/immutability': 'error',
   '@eslint-react/purity': 'error',
   '@eslint-react/refs': 'error',
+  '@eslint-react/rules-of-hooks': 'error',
   '@eslint-react/set-state-in-effect': 'error',
   '@eslint-react/set-state-in-render': 'error',
   '@eslint-react/static-components': 'error',
@@ -30,24 +29,23 @@ const hookRules: DummyRuleMap = {
   '@eslint-react/use-memo': 'error',
 };
 
-const config: OxlintConfig = base.defineConfig({
-  categories: baseConfig.categories,
-  env: {
-    browser: true,
-    es2024: true,
-    node: true,
-    worker: true,
-  },
-  jsPlugins: [
-    { name: '@eslint-react', specifier: '@eslint-react/eslint-plugin' },
+const config: OxlintConfig = defineConfig({
+  extends: [baseConfig],
+  overrides: [
+    {
+      files: ['**/*.{jsx,tsx}'],
+      jsPlugins: [
+        { name: '@eslint-react', specifier: '@eslint-react/eslint-plugin' },
+      ],
+      rules: {
+        ...eslintReact.configs['recommended-typescript'].rules,
+        ...hookRules,
+        'no-restricted-imports': ['error', {
+          paths: Array.from(restrictedImports),
+        }],
+      },
+    },
   ],
-  plugins: ['eslint', 'import', 'jsx-a11y', 'react', 'typescript'],
-  rules: {
-    ...baseConfig.rules,
-    ...eslintReact.configs['recommended-typescript'].rules,
-    ...hookRules,
-    'no-restricted-imports': ['error', { paths: restrictedImports }],
-  },
 });
 
 export default config;

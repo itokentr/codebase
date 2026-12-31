@@ -1,1 +1,1 @@
-export { default } from '@repo/configs/oxlint/svelte';
+export { default } from '@repo/configs/oxlint';
