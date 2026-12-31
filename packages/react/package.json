@@ -49,10 +49,10 @@
   },
   "dependencies": {
     "babel-plugin-react-compiler": "catalog:",
-    "chalk": "^6.0.0",
+    "chalk": "^6.0.1",
     "classnames": "^2.5.1",
-    "motion": "^13.1.1",
-    "p-debounce": "^5.1.0",
+    "motion": "^13.5.1",
+    "p-debounce": "^5.1.1",
     "vite-plugin-babel": "catalog:"
   },
   "devDependencies": {

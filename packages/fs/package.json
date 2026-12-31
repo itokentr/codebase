@@ -44,7 +44,7 @@
     "@lib/path": "workspace:^",
     "@lib/stream": "workspace:^",
     "@lib/types": "workspace:^",
-    "@types/node": "26.2.0"
+    "@types/node": "26.6.12"
   },
   "peerDependenciesMeta": {
     "@types/node": {
@@ -52,6 +52,6 @@
     }
   },
   "optionalDependencies": {
-    "memfs": "^4.68.1"
+    "memfs": "^4.80.1"
   }
 }

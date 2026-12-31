@@ -25,7 +25,7 @@
     "test": "bun test ./test"
   },
   "devDependencies": {
-    "@jest/expect": "30.4.1",
+    "@jest/expect": "30.5.2",
     "@repo/configs": "workspace:^",
     "@repo/test": "workspace:^",
     "@types/bun": "catalog:",
@@ -34,7 +34,7 @@
     "chai": "^6.2.2"
   },
   "optionalDependencies": {
-    "@jest/expect": "30.4.1",
-    "chai": "^6.2.2"
+    "@jest/expect": "30.5.2",
+    "chai": "^6.3.0"
   }
 }
