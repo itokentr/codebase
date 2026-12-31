@@ -1,4 +1,5 @@
-import baseConfig, { defineConfig } from '@lib/scaffold/oxlint/config-react';
+import baseConfig from '@lib/scaffold/oxlint/config-react';
+import { defineConfig } from 'oxlint';
 
 export { defineConfig };
 
