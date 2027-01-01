@@ -159,13 +159,16 @@ export default defineConfig({
   rules: {
     ...eslintPerfect.configs['recommended-alphabetical'].rules,
     curly: 'error',
+    eqeqeq: ['error', 'smart'],
     'import/extensions': [
       'error',
       'always',
       { checkTypeImports: true, ignorePackages: true },
     ],
+    'no-inline-comments': 'off',
     'no-redeclare': 'off',
     'no-restricted-imports': ['error', { paths: restrictedImports }],
+    'no-warning-comments': 'off',
     'perfectionist/sort-imports': [
       'error',
       {
