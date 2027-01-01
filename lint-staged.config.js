@@ -3,9 +3,6 @@
 /// <reference types="node" />
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
-import module from 'node:module';
-import path from 'node:path';
 import { format as sprintf } from 'node:util';
 
 const ARG_MAX = Number(
@@ -25,7 +22,7 @@ function toCommandStrings(commandFormat, files) {
   }
   /** @type {string[]} */
   const commands = [];
-  let currentCommand = commandFormat.replace(/ %s$/, '');
+  let currentCommand = commandFormat.replace(/ %s$/u, '');
   let hasAddedFile = false;
 
   for (let i = 0; i < files.length; i++) {
@@ -59,7 +56,7 @@ function toCommandStrings(commandFormat, files) {
  */
 function useFormatter(files, commands) {
   commands.push(
-    ...toCommandStrings(`bunx dprint check --list-different %s`, files),
+    ...toCommandStrings('bunx dprint check --list-different %s', files),
   );
 }
 
@@ -68,42 +65,9 @@ function useFormatter(files, commands) {
  * @param {string[]} commands
  */
 function useLinter(files, commands) {
-  /** @type {Map<string, [packageName: string, ...files: string[]]>} */
-  const packageDirs = new Map();
-  const extRegex = /\.(?:tsx?|jsx?|svelte|vue)$/;
-
-  for (const file of files) {
-    if (!extRegex.test(file)) {
-      continue;
-    }
-    // TODO: expect bun to have named export for findPackageJSON
-    const packageJsonName = module.findPackageJSON(file, import.meta.dirname);
-    if (!packageJsonName) {
-      continue;
-    }
-    const packageDir = path.dirname(packageJsonName);
-    if (packageDir === import.meta.dirname) {
-      continue;
-    }
-    let files = packageDirs.get(packageDir);
-    if (!files) {
-      /** @type {{name: string}} */
-      const packageJson = JSON.parse(readFileSync(packageJsonName, 'utf-8'));
-      files = [packageJson.name];
-      packageDirs.set(packageDir, files);
-    }
-    files.push(file);
-  }
-  if (packageDirs.size > 0) {
-    for (const [name, ...files] of packageDirs.values()) {
-      commands.push(
-        ...toCommandStrings(
-          `bun run --filter=${name} --if-present lint -- %s`,
-          files,
-        ),
-      );
-    }
-  }
+  commands.push(
+    ...toCommandStrings('bunx oxlint --fix', files),
+  );
 }
 
 /** @type {import('lint-staged').Configuration} */
