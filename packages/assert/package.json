@@ -20,21 +20,34 @@
     }
   },
   "scripts": {
-    "check-types": "tsc --noEmit",
-    "lint": "oxlint --type-aware -f unix",
-    "test": "bun test ./test"
+    "check-types": "tsrs --noEmit",
+    "lint": "oxlint --type-aware -f unix"
   },
   "devDependencies": {
-    "@jest/expect": "30.5.2",
-    "@repo/configs": "workspace:^",
+    "@jest/expect": "^30.5.2",
+    "@repo/configs": "workspace:*",
     "@repo/test": "workspace:^",
     "@types/bun": "catalog:",
     "@types/chai": "^5.2.3",
     "@types/node": "catalog:",
-    "chai": "^6.2.2"
+    "chai": "^6.2.2",
+    "oxlint": "catalog:linter",
+    "tsrs": "catalog:linter"
   },
   "optionalDependencies": {
-    "@jest/expect": "30.5.2",
+    "@jest/expect": "^30.5.2",
     "chai": "^6.3.0"
+  },
+  "peerDependencies": {
+    "@types/bun": "catalog:",
+    "@types/node": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "@types/bun": {
+      "optional": true
+    },
+    "@types/node": {
+      "optional": true
+    }
   }
 }

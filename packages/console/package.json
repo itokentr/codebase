@@ -15,30 +15,29 @@
     }
   },
   "scripts": {
-    "check-types": "tsc --noEmit",
+    "check-types": "tsrs --noEmit",
     "lint": "oxlint --type-aware -f unix",
     "test": "bun test ./test"
   },
   "dependencies": {
+    "@types/sprintf-js": "^1.1.4",
     "ansicolor": "^2.0.3",
     "chalk": "^6.0.1",
     "sprintf-js": "^1.1.3"
   },
   "devDependencies": {
-    "@repo/configs": "workspace:^",
+    "@repo/configs": "workspace:*",
     "@repo/test": "workspace:^",
     "@types/node": "catalog:",
-    "@types/sprintf-js": "^1.1.4"
+    "@types/sprintf-js": "^1.1.4",
+    "oxlint": "catalog:linter",
+    "tsrs": "catalog:linter"
   },
   "peerDependencies": {
-    "@types/node": "26.6.12",
-    "@types/sprintf-js": "^1.1.4"
+    "@types/node": "catalog:"
   },
   "peerDependenciesMeta": {
     "@types/node": {
-      "optional": true
-    },
-    "@types/sprintf-js": {
       "optional": true
     }
   }

@@ -16,7 +16,7 @@
     }
   },
   "scripts": {
-    "check-types": "tsc --noEmit",
+    "check-types": "tsrs --noEmit",
     "lint": "oxlint --type-aware -f unix",
     "test": "bun test ./test"
   },
@@ -24,10 +24,12 @@
     "minimatch": "^10.2.6"
   },
   "devDependencies": {
-    "@repo/configs": "workspace:^",
+    "@repo/configs": "workspace:*",
     "@repo/test": "workspace:^",
     "@types/node": "catalog:",
-    "path-browserify": "^1.0.1"
+    "oxlint": "catalog:linter",
+    "path-browserify": "^1.0.1",
+    "tsrs": "catalog:linter"
   },
   "optionalDependencies": {
     "path-browserify": "^1.0.1"

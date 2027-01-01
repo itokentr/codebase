@@ -14,13 +14,15 @@
     }
   },
   "scripts": {
-    "check-types": "tsc --noEmit",
+    "check-types": "tsrs --noEmit",
     "lint": "oxlint --type-aware -f unix"
   },
   "devDependencies": {
     "@lib/types": "workspace:^",
-    "@repo/configs": "workspace:^",
-    "@repo/test": "workspace:^"
+    "@repo/configs": "workspace:*",
+    "@repo/test": "workspace:^",
+    "oxlint": "catalog:linter",
+    "tsrs": "catalog:linter"
   },
   "peerDependencies": {
     "@lib/types": "workspace:^"

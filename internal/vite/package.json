@@ -10,16 +10,18 @@
     }
   },
   "scripts": {
-    "check-types": "tsc --noEmit",
+    "check-types": "tsrs --noEmit",
     "lint": "oxlint --type-aware -f unix"
   },
   "dependencies": {
     "chokidar": "^5.0.0",
     "execa": "^10.2.1",
-    "vite": "catalog:"
+    "vite": "catalog:ci"
   },
   "devDependencies": {
-    "@repo/configs": "workspace:^",
-    "@types/node": "catalog:"
+    "@repo/configs": "workspace:*",
+    "@types/node": "catalog:",
+    "oxlint": "catalog:linter",
+    "tsrs": "catalog:linter"
   }
 }

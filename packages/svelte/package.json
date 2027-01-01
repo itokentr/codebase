@@ -18,38 +18,41 @@
     }
   },
   "scripts": {
-    "check-types": "tsc --noEmit",
+    "check-types": "tsrs --noEmit",
     "lint": "oxlint --type-aware -f unix",
     "test": "bun test ./test"
   },
   "devDependencies": {
     "@lib/types": "workspace:^",
-    "@playwright/test": "catalog:",
+    "@playwright/test": "catalog:ci",
+    "@repo/configs": "workspace:*",
     "@sveltejs/adapter-static": "^4.0.2",
-    "@sveltejs/kit": "catalog:",
-    "@sveltejs/package": "catalog:",
-    "@sveltejs/vite-plugin-svelte": "catalog:",
+    "@sveltejs/kit": "catalog:ui",
+    "@sveltejs/package": "catalog:ui",
+    "@sveltejs/vite-plugin-svelte": "catalog:ui",
     "@types/libnpmexec": "^2.0.4",
     "@types/node": "catalog:",
-    "bits-ui": "catalog:",
+    "bits-ui": "catalog:ui",
     "browserslist-to-esbuild": "^2.1.1",
     "libnpmexec": "^11.0.6",
+    "oxlint": "catalog:linter",
     "prettier": "^3.10.3",
-    "svelte": "catalog:",
+    "svelte": "catalog:ui",
+    "tsrs": "catalog:linter",
     "typescript": "catalog:",
-    "vite": "catalog:"
+    "vite": "catalog:ci"
   },
   "peerDependencies": {
     "@lib/types": "workspace:^",
-    "@sveltejs/kit": "catalog:",
-    "@sveltejs/package": "catalog:",
-    "@sveltejs/vite-plugin-svelte": "catalog:",
+    "@sveltejs/kit": "catalog:ui",
+    "@sveltejs/package": "catalog:ui",
+    "@sveltejs/vite-plugin-svelte": "catalog:ui",
     "@types/node": "catalog:",
-    "bits-ui": "catalog:",
+    "bits-ui": "catalog:ui",
     "prettier": ">=3.0.0",
-    "svelte": "catalog:",
+    "svelte": "catalog:ui",
     "typescript": "catalog:",
-    "vite": "catalog:"
+    "vite": "catalog:ci"
   },
   "peerDependenciesMeta": {
     "@sveltejs/kit": {

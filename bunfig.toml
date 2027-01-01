@@ -1,5 +1,6 @@
 [install]
-linker = "hoisted"
+hoist = false
+linker = "isolated"
 linkWorkspacePackages = true
 
 [run]

@@ -5,7 +5,7 @@ import { sortImportsRule } from '../eslint/modification-ext.ts';
 const oxlintConfig = await oxlintMigrate(
   eslintConfig,
   undefined,
-  { typeAware: true },
+  { jsPlugins: false, typeAware: true },
 );
 
 for (const entry of oxlintConfig.overrides ?? []) {

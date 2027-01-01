@@ -22,10 +22,13 @@
     }
   },
   "scripts": {
-    "check-types": "tsc --noEmit",
+    "check-types": "tsrs --noEmit",
     "lint": "oxlint --type-aware -f unix"
   },
   "devDependencies": {
-    "@types/node": "catalog:"
+    "@lib/scaffold": "workspace:*",
+    "@types/node": "catalog:",
+    "oxlint": "catalog:linter",
+    "tsrs": "catalog:linter"
   }
 }

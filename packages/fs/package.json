@@ -28,23 +28,25 @@
     "./node/types": null
   },
   "scripts": {
-    "check-types": "tsc --noEmit",
+    "check-types": "tsrs --noEmit",
     "lint": "oxlint --type-aware -f unix"
   },
   "devDependencies": {
     "@lib/path": "workspace:^",
     "@lib/stream": "workspace:^",
     "@lib/types": "workspace:^",
-    "@repo/configs": "workspace:^",
+    "@repo/configs": "workspace:*",
     "@repo/test": "workspace:^",
     "@types/node": "catalog:",
-    "memfs": "^4.68.1"
+    "memfs": "^4.68.1",
+    "oxlint": "catalog:linter",
+    "tsrs": "catalog:linter"
   },
   "peerDependencies": {
     "@lib/path": "workspace:^",
     "@lib/stream": "workspace:^",
     "@lib/types": "workspace:^",
-    "@types/node": "26.6.12"
+    "@types/node": "catalog:"
   },
   "peerDependenciesMeta": {
     "@types/node": {
