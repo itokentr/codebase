@@ -20,8 +20,7 @@
     }
   },
   "scripts": {
-    "check-types": "tsrs --noEmit",
-    "lint": "oxlint --type-aware -f unix"
+    "check-types": "tsrs --noEmit"
   },
   "devDependencies": {
     "@jest/expect": "^30.5.2",
@@ -31,8 +30,7 @@
     "@types/chai": "^5.2.3",
     "@types/node": "catalog:",
     "chai": "^6.2.2",
-    "oxlint": "catalog:linter",
-    "tsrs": "catalog:linter"
+    "tsrs": "catalog:"
   },
   "optionalDependencies": {
     "@jest/expect": "^30.5.2",

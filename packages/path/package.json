@@ -17,7 +17,6 @@
   },
   "scripts": {
     "check-types": "tsrs --noEmit",
-    "lint": "oxlint --type-aware -f unix",
     "test": "bun test ./test"
   },
   "dependencies": {
@@ -27,9 +26,8 @@
     "@repo/configs": "workspace:*",
     "@repo/test": "workspace:^",
     "@types/node": "catalog:",
-    "oxlint": "catalog:linter",
     "path-browserify": "^1.0.1",
-    "tsrs": "catalog:linter"
+    "tsrs": "catalog:"
   },
   "optionalDependencies": {
     "path-browserify": "^1.0.1"

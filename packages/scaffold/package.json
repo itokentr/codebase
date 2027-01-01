@@ -5,14 +5,6 @@
   "license": "MIT",
   "type": "module",
   "exports": {
-    "./eslint/*": {
-      "types": "./src/packages/eslint/*.ts",
-      "default": "./src/packages/eslint/*.ts"
-    },
-    "./oxlint/*": {
-      "types": "./src/packages/oxlint/*.ts",
-      "default": "./src/packages/oxlint/*.ts"
-    },
     "./tsconfig": {
       "default": "./src/packages/typescript/tsconfig-base.json"
     },
@@ -22,21 +14,14 @@
   },
   "scripts": {
     "build-bin": "bun bin/build.ts",
-    "check-types": "tsrs --noEmit",
-    "lint": "oxlint --type-aware -f unix",
-    "oxlint-rules": "oxlint -c src/packages/oxlint/config.ts --rules"
+    "check-types": "tsrs --noEmit"
   },
   "devDependencies": {
     "@commander-js/extra-typings": "^15.1.0",
-    "@eslint-react/eslint-plugin": "catalog:linter",
-    "@eslint/config-helpers": "catalog:linter",
-    "@eslint/js": "catalog:linter",
-    "@eslint/json": "catalog:linter",
     "@inquirer/prompts": "^8.8.2",
     "@lib/fs": "workspace:^",
     "@lib/path": "workspace:^",
     "@npmcli/package-json": "^8.0.1",
-    "@oxlint/migrate": "^1.100.0",
     "@repo/configs": "workspace:*",
     "@repo/test": "workspace:^",
     "@tsconfig/node-ts": "^23.6.5",
@@ -49,21 +34,10 @@
     "chokidar": "^5.0.0",
     "commander": "^15.1.0",
     "esbuild": "catalog:ci",
-    "eslint": "catalog:linter",
-    "eslint-import-resolver-typescript": "catalog:linter",
-    "eslint-plugin-import-x": "catalog:linter",
-    "eslint-plugin-oxlint": "catalog:linter",
-    "eslint-plugin-package-json": "catalog:linter",
-    "eslint-plugin-perfectionist": "catalog:linter",
-    "eslint-plugin-svelte": "catalog:linter",
-    "eslint-plugin-typescript-sort-keys": "catalog:linter",
     "execa": "^10.2.1",
     "find-up": "^8.0.0",
-    "globals": "catalog:linter",
-    "oxlint": "catalog:linter",
-    "tsrs": "catalog:linter",
+    "tsrs": "catalog:",
     "typescript": "catalog:",
-    "typescript-eslint": "catalog:linter",
     "vite": "catalog:ci"
   }
 }

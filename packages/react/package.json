@@ -44,7 +44,6 @@
   "scripts": {
     "check-react": "vite build -c vite.check.config.ts",
     "check-types": "tsrs --noEmit && vite build -c vite.check.config.ts",
-    "lint": "oxlint --type-aware -f unix",
     "test": "vitest run -c test/vitest.config.ts"
   },
   "dependencies": {
@@ -57,7 +56,6 @@
   },
   "devDependencies": {
     "@base-ui/react": "catalog:ui",
-    "@eslint-react/eslint-plugin": "catalog:linter",
     "@lib/types": "workspace:^",
     "@react-router/dev": "catalog:ui",
     "@react-router/fs-routes": "catalog:ui",
@@ -75,14 +73,13 @@
     "@types/react-dom": "catalog:ui",
     "jsdom": "catalog:ci",
     "next": "catalog:ui",
-    "oxlint": "catalog:linter",
     "react": "catalog:ui",
     "react-dom": "catalog:ui",
     "react-error-boundary": "catalog:ui",
     "react-router": "catalog:ui",
     "rolldown": "catalog:ci",
     "swr": "^2.5.1",
-    "tsrs": "catalog:linter",
+    "tsrs": "catalog:",
     "vite": "catalog:ci",
     "vitest": "catalog:ci"
   },

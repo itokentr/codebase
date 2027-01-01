@@ -31,26 +31,8 @@
       "default": {
         "@types/bun": "^1.5.0",
         "@types/node": "^26.6.12",
-        "typescript": "^6.0.3"
-      },
-      "linter": {
-        "@eslint-react/eslint-plugin": "^5.30.10",
-        "@eslint/config-helpers": "^0.7.0",
-        "@eslint/js": "^10.0.1",
-        "@eslint/json": "^2.1.2",
-        "@oxlint/migrate": "^1.100.0",
-        "eslint": "^10.17.0",
-        "eslint-import-resolver-typescript": "^4.4.6",
-        "eslint-plugin-import-x": "^4.20.5",
-        "eslint-plugin-oxlint": "^1.100.0",
-        "eslint-plugin-package-json": "^1.15.3",
-        "eslint-plugin-perfectionist": "^5.15.0",
-        "eslint-plugin-svelte": "^3.24.1",
-        "eslint-plugin-typescript-sort-keys": "^3.3.0",
-        "globals": "^17.15.1",
-        "oxlint": "^1.100.0",
         "tsrs": "^7.1.1",
-        "typescript-eslint": "^8.79.0"
+        "typescript": "^6.0.3"
       },
       "ui": {
         "@base-ui/react": "^1.10.0",
@@ -114,15 +96,17 @@
     "@dprint/json": "^0.23.0",
     "@dprint/markdown": "^0.22.1",
     "@dprint/typescript": "^0.96.1",
+    "@eslint-react/eslint-plugin": "^5.30.10",
+    "@eslint/json": "^2.1.2",
     "@types/node": "catalog:",
     "dprint-plugin-malva": "^0.16.2",
     "dprint-plugin-markup": "^0.27.6",
-    "eslint-plugin-perfectionist": "catalog:linter",
-    "eslint-plugin-typescript-sort-keys": "catalog:linter",
+    "eslint-plugin-package-json": "^1.15.3",
+    "eslint-plugin-perfectionist": "^5.15.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
-    "oxlint": "catalog:linter",
-    "tsrs": "catalog:linter",
+    "oxlint": "^1.100.0",
+    "tsrs": "catalog:",
     "turbo": "^2.11.18",
     "typescript": "catalog:"
   }

@@ -27,12 +27,10 @@
     "./web/index": null
   },
   "scripts": {
-    "check-types": "tsrs --noEmit",
-    "lint": "oxlint --type-aware -f unix"
+    "check-types": "tsrs --noEmit"
   },
   "devDependencies": {
     "@repo/configs": "workspace:*",
-    "oxlint": "catalog:linter",
-    "tsrs": "catalog:linter"
+    "tsrs": "catalog:"
   }
 }

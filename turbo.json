@@ -9,17 +9,14 @@
       "dependsOn": ["^check-types"]
     },
     "check": {
-      "dependsOn": ["^check-types", "^lint", "check-types", "lint"]
+      "dependsOn": ["^check-types", "check-types"]
     },
     "dev": {
       "cache": false,
       "persistent": true
     },
-    "lint": {
-      "dependsOn": ["^lint"]
-    },
     "test": {
-      "dependsOn": ["^check", "^test"]
+      "dependsOn": ["^test"]
     }
   }
 }

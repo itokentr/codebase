@@ -28,8 +28,7 @@
     "./node/types": null
   },
   "scripts": {
-    "check-types": "tsrs --noEmit",
-    "lint": "oxlint --type-aware -f unix"
+    "check-types": "tsrs --noEmit"
   },
   "devDependencies": {
     "@lib/path": "workspace:^",
@@ -39,8 +38,7 @@
     "@repo/test": "workspace:^",
     "@types/node": "catalog:",
     "memfs": "^4.68.1",
-    "oxlint": "catalog:linter",
-    "tsrs": "catalog:linter"
+    "tsrs": "catalog:"
   },
   "peerDependencies": {
     "@lib/path": "workspace:^",

@@ -19,7 +19,6 @@
   },
   "scripts": {
     "check-types": "tsrs --noEmit",
-    "lint": "oxlint --type-aware -f unix",
     "test": "bun test ./test"
   },
   "devDependencies": {
@@ -35,10 +34,9 @@
     "bits-ui": "catalog:ui",
     "browserslist-to-esbuild": "^2.1.1",
     "libnpmexec": "^11.0.6",
-    "oxlint": "catalog:linter",
     "prettier": "^3.10.3",
     "svelte": "catalog:ui",
-    "tsrs": "catalog:linter",
+    "tsrs": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:ci"
   },

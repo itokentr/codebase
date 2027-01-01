@@ -15,13 +15,11 @@
   },
   "scripts": {
     "check-types": "tsrs --noEmit",
-    "lint": "oxlint --type-aware -f unix",
     "test": "bun test ./test"
   },
   "devDependencies": {
     "@repo/configs": "workspace:*",
     "@repo/test": "workspace:^",
-    "oxlint": "catalog:linter",
-    "tsrs": "catalog:linter"
+    "tsrs": "catalog:"
   }
 }

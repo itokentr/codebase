@@ -12,14 +12,12 @@
   },
   "scripts": {
     "check-types": "tsrs --noEmit",
-    "lint": "oxlint --type-aware -f unix",
     "test": "node --test ./test/node/*.test.ts && bun test ./test/bun"
   },
   "devDependencies": {
     "@repo/configs": "workspace:*",
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
-    "oxlint": "catalog:linter",
-    "tsrs": "catalog:linter"
+    "tsrs": "catalog:"
   }
 }

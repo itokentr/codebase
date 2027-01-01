@@ -18,7 +18,6 @@
   },
   "devDependencies": {
     "@base-ui/react": "catalog:ui",
-    "@eslint-react/eslint-plugin": "catalog:linter",
     "@chromatic-com/storybook": "catalog:ui",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
@@ -39,12 +38,11 @@
     "babel-plugin-react-compiler": "catalog:ui",
     "dayjs": "^1.11.23",
     "next": "catalog:ui",
-    "oxlint": "catalog:linter",
     "playwright": "catalog:ci",
     "react": "catalog:ui",
     "react-dom": "catalog:ui",
     "storybook": "catalog:ui",
-    "tsrs": "catalog:linter",
+    "tsrs": "catalog:",
     "vite": "catalog:ci",
     "vitest": "catalog:ci"
   },

@@ -4,14 +4,6 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./oxlint": {
-      "types": "./oxlint/config.ts",
-      "default": "./oxlint/config.ts"
-    },
-    "./oxlint/*": {
-      "types": "./oxlint/config-*.ts",
-      "default": "./oxlint/config-*.ts"
-    },
     "./typescript": {
       "types": "./tsconfig/base.json",
       "default": "./tsconfig/base.json"
@@ -22,13 +14,11 @@
     }
   },
   "scripts": {
-    "check-types": "tsrs --noEmit",
-    "lint": "oxlint --type-aware -f unix"
+    "check-types": "tsrs --noEmit"
   },
   "devDependencies": {
     "@lib/scaffold": "workspace:*",
     "@types/node": "catalog:",
-    "oxlint": "catalog:linter",
-    "tsrs": "catalog:linter"
+    "tsrs": "catalog:"
   }
 }

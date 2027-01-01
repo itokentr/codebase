@@ -16,7 +16,6 @@
   },
   "scripts": {
     "check-types": "tsrs --noEmit",
-    "lint": "oxlint --type-aware -f unix",
     "test": "bun test ./test"
   },
   "dependencies": {
@@ -30,8 +29,7 @@
     "@repo/test": "workspace:^",
     "@types/node": "catalog:",
     "@types/sprintf-js": "^1.1.4",
-    "oxlint": "catalog:linter",
-    "tsrs": "catalog:linter"
+    "tsrs": "catalog:"
   },
   "peerDependencies": {
     "@types/node": "catalog:"
